@@ -1,18 +1,18 @@
 # Paddle
 
 A Lisp interpreter written in Rust whose name is a pun that is built on my mistaking racket for racquet.
+
+```rust
+    ____            __    ____
+   / __ \____ _____/ /___/ / /__
+  / /_/ / __ `/ __  / __  / / _ \
+ / ____/ /_/ / /_/ / /_/ / /  __/
+/_/    \__,_/\__,_/\__,_/_/\___/
+```
+
 This is built as a learning project for exploring programming language implementation.
 
 If you want to try it out, go to the [online REPL](https://ajone239.github.io/paddle/).
-
-# Data flow
-
-The following is a rough flow for the interpreter.
-
-- **Input**: Bytes from a file or stdin.
-- **Lexer**: Chops those bytes into tokens.
-- **Cursor**: Wraps the running of the parser, lower, and eval so multi-ast input can run.
-- **Parser**: Grabs tokens in units of full AST.
     + **Parser Value**: A simplified data representation to keep the parser simple
     + **AST**: Abstract syntax tree (tokens with structure).
     + **Rest**: The remaining unused tokens.

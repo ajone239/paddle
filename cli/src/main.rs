@@ -11,6 +11,13 @@ use paddle_core::{
     span::intern,
 };
 
+const LOGO: &str = r#"    ____            __    ____
+   / __ \____ _____/ /___/ / /__
+  / /_/ / __ `/ __  / __  / / _ \
+ / ____/ /_/ / /_/ / /_/ / /  __/
+/_/    \__,_/\__,_/\__,_/_/\___/
+"#;
+
 #[derive(Debug, Parser)]
 #[command(version, about, long_about = None)]
 struct Cli {
@@ -32,10 +39,20 @@ struct Cli {
     /// Skips std-lib
     #[arg(short, long)]
     no_std: bool,
+
+    /// Display the logo
+    #[arg(short, long)]
+    logo: bool,
 }
 
 fn main() -> Result<()> {
     let cli = Cli::parse();
+
+    if cli.logo {
+        println!("{LOGO}");
+        return Ok(());
+    }
+
     let preexpand_macros = !cli.disable_pre_macro;
 
     let env = if !cli.no_std {
